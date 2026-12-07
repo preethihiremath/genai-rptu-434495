@@ -1,0 +1,21 @@
+{
+  "pair_id": "vijaykumar-hiremath-pair2",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Accuracy on the Line: On the Strong Correlation Between Out-of-Distribution and In-Distribution Generalization",
+    "authors": "John Miller, Rohan Taori, Aditi Raghunathan, Shiori Sagawa, Pang Wei Koh, Vaishaal Shankar, Percy Liang, Yair Carmon, Ludwig Schmidt",
+    "year": 2021,
+    "doi_or_url": "https://arxiv.org/abs/2107.04649"
+  },
+  "paper_b": {
+    "title": "ID and OOD Performance Are Sometimes Inversely Correlated on Real-world Datasets",
+    "authors": "Damien Teney, Yong Lin, Seong Joon Oh, Ehsan Abbasnejad",
+    "year": 2022,
+    "doi_or_url": "https://arxiv.org/abs/2209.00613"
+  },
+  "conflicting_claim": "Out-of-distribution (OOD) accuracy is strongly and positively correlated with in-distribution (ID) accuracy across models and training runs, making ID performance a reliable proxy for OOD model selection.",
+  "conflict_type": "contradictory_results",
+  "evidence_a": "Section 3.1 (Table 1, Figure 1) and Section 3.2 (Figure 2): Evaluating over 3,000 models across diverse architectures, hyperparameters, training durations, and dataset sizes, the authors observe tight probit-scaled linear correlations between ID and OOD accuracy on CIFAR-10.1 (R^2 = 0.995), CIFAR-10.2 (R^2 = 0.997), CINIC-10 (R^2 = 0.991), ImageNet-V2 (R^2 = 0.996), YCB-Objects (R^2 = 0.975), and FMoW-WILDS (R^2 = 0.984). Even where the trend weakens—such as Camelyon17-WILDS (Section 4.1, Figure 3; Appendix C.1, Figure 20, R^2 = 0.40)—they characterize the result as high OOD variance rather than a negative trade-off, and in Section 9.1 note that under the correlation property, OOD model selection reduces to picking the best ID model.",
+  "evidence_b": "Section 3 (Figure 3), Section 4 (Figure 5), Section 5 (Figure 6), Section 6 (Theorem 1), and Appendix B (Figures 11-16): Re-examining WILDS-Camelyon17 per pretraining seed across training epochs (1-10) using both standard ERM and a gradient-diversity regularizer, the authors uncover clear inverse correlations where OOD accuracy peaks and then declines as ID accuracy keeps rising. They also find ID/OOD trade-offs on 4 of 5 additional benchmarks using standard training methods alone (WildTime-arXiv, Waterbirds, fine-tuned BERT on CivilComments, and the high-accuracy frontier of WildTime-Yearbook). Theoretically, Theorem 1 proves in a linear regression model that relying on an extra spurious feature lowers ID risk while raising OOD risk.",
+  "explanation": "While Paper A shows that positive ID-OOD linear trends are common across many standard vision benchmarks and suggests ID accuracy can guide model development, Paper B demonstrates that real-world shifts—including Camelyon17, which Paper A itself tested—can exhibit genuine inverse correlations where optimizing for ID accuracy actively degrades OOD generalization. Paper B traces this discrepancy to two factors: misspecification from spurious features (where ERM exploits ID-predictive shortcuts that fail OOD) and biased model sampling in earlier studies. Specifically, pooling models across random seeds at a fixed training epoch collapses per-model training trajectories into a noisy vertical scatter (Figure 5 in Paper B), hiding the downward-sloping ID/OOD trade-off that appears when models are inspected across epochs or trained with diversity regularization."
+}

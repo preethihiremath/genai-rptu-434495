@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether in-distribution (ID) performance is a reliable proxy for out-of-distribution (OOD) generalization.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A argues that ID and OOD performance are strongly correlated across a wide range of models and datasets, suggesting ID performance is a reliable indicator of OOD generalization. In contrast, Paper B presents evidence that ID and OOD performance can be inversely correlated in real-world settings, implying that prioritizing ID performance can lead to suboptimal OOD results. Paper B further contends that the positive correlations observed in previous studies, such as those in Paper A, may be the result of a biased selection of models."
+}

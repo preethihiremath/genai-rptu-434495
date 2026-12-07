@@ -1,0 +1,21 @@
+{
+  "pair_id": "vijaykumar-hiremath-pair3",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "On Calibration of Modern Neural Networks",
+    "authors": "Chuan Guo, Geoff Pleiss, Yu Sun, Kilian Q. Weinberger",
+    "year": 2017,
+    "doi_or_url": "https://arxiv.org/abs/1706.04599"
+  },
+  "paper_b": {
+    "title": "Revisiting the Calibration of Modern Neural Networks",
+    "authors": "Matthias Minderer, Josip Djolonga, Rob Romijnders, Frances Hubis, Xiaohua Zhai, Neil Houlsby, Dustin Tran, Mario Lucic",
+    "year": 2021,
+    "doi_or_url": "https://arxiv.org/abs/2106.07998"
+  },
+  "conflicting_claim": "Modern, higher-capacity, and more accurate neural networks are systematically poorly calibrated, with miscalibration worsening as model size increases.",
+  "conflict_type": "outdated_information",
+  "evidence_a": "Section 1 (Figure 1), Section 3 (Figures 2-3), and Section 5 (Table 1): Comparing a 5-layer LeNet against a 110-layer ResNet on CIFAR-100, the deeper ResNet lowers classification error (30.6% vs. 44.9%) but becomes severely overconfident. Varying ResNet depth and width on CIFAR-100 drives up Expected Calibration Error (ECE) even as classification error drops, with Batch Normalization and lower weight decay further hurting calibration. Across vision and NLP benchmarks (Table 1, 15-bin ECE), modern CNNs show high uncalibrated ECE—such as 16.53% for ResNet-110 on CIFAR-100, 6.28% for DenseNet-161 on ImageNet, and 5.48% for ResNet-152 on ImageNet.",
+  "evidence_b": "Section 4.2 (Figures 1-3), Section 4.3 (Figures 4-6), Section 4.4 (Figure 7), and Section 5 (Figure 8): Evaluating 180 models across 16 families on ImageNet and four OOD benchmarks (ImageNet-v2, ImageNet-C, ImageNet-R, ImageNet-A), recent architectures—especially non-convolutional MLP-Mixer and Vision Transformers (ViT)—are both far more accurate and substantially better calibrated than older CNNs like the ResNet-152 and DenseNet-161 reported in Guo et al., both before and after temperature scaling (Figure 2). Although larger models still show slightly higher ECE in-distribution within most families, this small gap is outweighed by accuracy gains in downstream selective prediction (Figure 7) and reverses under distribution shift (Figures 4-5), where larger models maintain better calibration.",
+  "explanation": "Paper A's widely cited conclusion that larger, more accurate neural networks are inherently poorly calibrated was based on the convolutional architectures of its era (such as ResNets and DenseNets). Paper B revisits this finding four years later on newer model generations and shows that the trend no longer holds broadly: modern non-convolutional families like ViT and MLP-Mixer achieve state-of-the-art accuracy alongside strong calibration, and under distribution shift larger models are actually better calibrated rather than worse. Because Paper B also shows that model size and pretraining scale alone cannot account for the gap between model families (Figure 3), it concludes that architectural advances have effectively overturned the earlier generalization."
+}

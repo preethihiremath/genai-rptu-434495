@@ -1,0 +1,7 @@
+pair_id,strategy,gold_type,model_type,type_correct,claim_correct,explanation_score
+vijaykumar-hiremath-pair1,zero_shot,methodological_disagreement,contradictory_results,False,yes,3
+vijaykumar-hiremath-pair1,structured_comparison,methodological_disagreement,contradictory_results,False,yes,3
+vijaykumar-hiremath-pair2,zero_shot,contradictory_results,contradictory_results,True,yes,4
+vijaykumar-hiremath-pair2,structured_comparison,contradictory_results,contradictory_results,True,yes,3
+vijaykumar-hiremath-pair3,zero_shot,outdated_information,outdated_information,True,yes,4
+vijaykumar-hiremath-pair3,structured_comparison,outdated_information,contradictory_results,False,yes,3

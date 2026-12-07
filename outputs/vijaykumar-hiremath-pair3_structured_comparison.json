@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether modern, high-performing neural networks are inherently poorly calibrated.",
+  "conflict_type": "contradictory_results",
+  "explanation": "Paper A claims that modern neural networks are generally poorly calibrated and require post-processing techniques like temperature scaling to achieve reliability. In contrast, Paper B argues that recent state-of-the-art architectures, particularly non-convolutional models, exhibit excellent calibration without such interventions. The disagreement stems from the evolution of model architectures, where newer designs have inherently improved calibration properties compared to the models evaluated in earlier studies."
+}

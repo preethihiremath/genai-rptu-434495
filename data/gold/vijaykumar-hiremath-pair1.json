@@ -1,0 +1,21 @@
+{
+  "pair_id": "vijaykumar-hiremath-pair1",
+  "domain": "computer science",
+  "paper_a": {
+    "title": "Federated Optimization in Heterogeneous Networks",
+    "authors": "Tian Li, Anit Kumar Sahu, Manzil Zaheer, Maziar Sanjabi, Ameet Talwalkar, Virginia Smith",
+    "year": 2020,
+    "doi_or_url": "https://arxiv.org/abs/1812.06127"
+  },
+  "paper_b": {
+    "title": "Federated Learning on Non-IID Data Silos: An Experimental Study",
+    "authors": "Qinbin Li, Yiqun Diao, Quan Chen, Bingsheng He",
+    "year": 2021,
+    "doi_or_url": "https://arxiv.org/abs/2102.02079"
+  },
+  "conflicting_claim": "FedProx consistently achieves substantially higher accuracy and more stable, faster convergence than FedAvg under non-IID data heterogeneity.",
+  "conflict_type": "methodological_disagreement",
+  "evidence_a": "Section 5.2, Section 5.3, Figure 1, Figure 2, and Appendix C.3.2 (Figures 6-7): Across Synthetic, MNIST, FEMNIST, Shakespeare, and Sent140, FedProx (mu > 0) produces more stable convergence and higher test accuracy than FedAvg across 0%, 50%, and 90% straggler settings, achieving a 22% average absolute test accuracy improvement in highly heterogeneous settings (90% stragglers).",
+  "evidence_b": "Section IV-E (Table I), Section V-A (Table III, Finding 2), Section V-B (Figure 8, Finding 4), and Section V-F (Table IV, Finding 8): Across 9 datasets and 6 non-IID partitioning strategies in NIID-Bench (evaluating FedAvg, FedProx, SCAFFOLD, and FedNova), no single FL algorithm consistently outperforms the others in all settings. FedProx's gains over FedAvg are often under 1% (e.g., CIFAR-10 Dir(0.5): FedAvg 68.2% vs. FedProx 67.9%; MNIST #C=2: FedAvg 97.0% vs. FedProx 96.4%), its convergence speed is nearly identical to FedAvg, and it incurs higher computation overhead.",
+  "explanation": "The disagreement stems primarily from differences in experimental setup and evaluation scope. Paper A evaluates FedProx against FedAvg on a smaller set of benchmarks where combined systems heterogeneity (stragglers doing partial work) and specific statistical skews make FedProx's proximal term and partial-work aggregation highly beneficial. Paper B evaluates four algorithms without stragglers across a much broader suite of six non-IID partitioning strategies (label, feature, and quantity skew) and nine image and tabular datasets, showing that algorithm performance depends heavily on the skew type and dataset and that FedProx does not universally outperform FedAvg or other baselines."
+}

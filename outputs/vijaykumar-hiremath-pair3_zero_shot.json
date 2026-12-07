@@ -1,0 +1,5 @@
+{
+  "conflicting_claim": "Whether modern neural networks are inherently poorly calibrated and whether calibration necessarily degrades with increased model complexity.",
+  "conflict_type": "outdated_information",
+  "explanation": "Paper A concludes that modern neural networks are poorly calibrated and that factors like depth and width contribute to this miscalibration. Paper B challenges this by demonstrating that newer state-of-the-art architectures, particularly those not using convolutions, exhibit significantly better calibration than previously reported. The findings in Paper B suggest that the trend of declining calibration observed in earlier generations of models does not hold for more recent architectural advancements."
+}
