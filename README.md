@@ -12,7 +12,12 @@ This repository contains the gold-label evaluation set, paper texts, prompting s
 │   │   ├── vijaykumar-hiremath-pair2.json
 │   │   └── vijaykumar-hiremath-pair3.json
 │   ├── pdfs/
-│   │   └── all papers
+│       ├── vijaykumar-hiremath-pair1_a.pdf
+│       ├── vijaykumar-hiremath-pair1_b.pdf
+│       ├── vijaykumar-hiremath-pair2_a.pdf
+│       ├── vijaykumar-hiremath-pair2_b.pdf
+│       ├── vijaykumar-hiremath-pair3_a.pdf
+│       └── vijaykumar-hiremath-pair3_b.pdf
 │   └── texts/
 │       ├── vijaykumar-hiremath-pair1_a.txt
 │       ├── vijaykumar-hiremath-pair1_b.txt
@@ -24,8 +29,9 @@ This repository contains the gold-label evaluation set, paper texts, prompting s
 │   ├── vijaykumar-hiremath-pair*_zero_shot.json
 │   ├── vijaykumar-hiremath-pair*_structured_comparison.json
 │   └── results.csv
+├── report/
+│   ├─GenAI_Assignment_1_Report.pdf
 ├── index.py
-├── report.md
 └── README.md
 ```
 
